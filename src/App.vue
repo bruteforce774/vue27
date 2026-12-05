@@ -1,10 +1,15 @@
-
 <script setup>
+const appName = 'Task Manager'
+const description = 'Organize your tasks and stay productive.'
+const author = 'Daniel'
+const taskCount = 5
 </script>
 
 <template>
-  <h1>Task Manager</h1>
-  <p>My journey back into Vue development.</p>
+  <h1>{{ appName }}</h1>
+  <p>{{ description }}</p>
+  <p>Created by: {{ author }}</p>
+  <p>You have {{ taskCount }} tasks.</p>
 </template>
 
 <style scoped>
