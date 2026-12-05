@@ -1,8 +1,13 @@
 <script setup>
+import { ref } from 'vue'
 const appName = 'Task Manager'
 const description = 'Organize your tasks and stay productive.'
 const author = 'Daniel'
-const taskCount = 5
+const taskCount = ref(5)
+
+function addTask() {
+  taskCount.value++
+}
 </script>
 
 <template>
@@ -10,6 +15,7 @@ const taskCount = 5
   <p>{{ description }}</p>
   <p>Created by: {{ author }}</p>
   <p>You have {{ taskCount }} tasks.</p>
+  <button @click="addTask">Add task</button>
 </template>
 
 <style scoped>
