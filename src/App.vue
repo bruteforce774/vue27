@@ -24,7 +24,7 @@ function resetTasks() {
   <p>Created by: {{ author }}</p>
   <p>You have {{ taskCount }} tasks.</p>
   <button @click="addTask">Add task</button>
-  <button @click="removeTask">Remove task</button>
+  <button :disabled="taskCount === 0" @click="removeTask">Remove task</button>
   <button @click="resetTasks">Reset tasks</button>
 </template>
 
