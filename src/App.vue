@@ -8,6 +8,14 @@ const taskCount = ref(5)
 function addTask() {
   taskCount.value++
 }
+
+function removeTask() {
+  if (taskCount.value > 0) taskCount.value--
+}
+
+function resetTasks() {
+  taskCount.value = 0
+}
 </script>
 
 <template>
@@ -16,6 +24,8 @@ function addTask() {
   <p>Created by: {{ author }}</p>
   <p>You have {{ taskCount }} tasks.</p>
   <button @click="addTask">Add task</button>
+  <button @click="removeTask">Remove task</button>
+  <button @click="resetTasks">Reset tasks</button>
 </template>
 
 <style scoped>
