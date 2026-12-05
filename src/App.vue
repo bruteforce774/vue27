@@ -1,11 +1,14 @@
-<script setup></script>
+
+<script setup>
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <h1>Task Manager</h1>
+  <p>My journey back into Vue development.</p>
 </template>
 
-<style scoped></style>
+<style scoped>
+h1 {
+  color: #42b883;
+}
+</style>
