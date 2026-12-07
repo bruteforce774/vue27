@@ -6,7 +6,7 @@ const author = 'Daniel'
 const taskCount = ref(5)
 
 function addTask() {
-  taskCount.value++
+  if (taskCount.value < 10) taskCount.value++
 }
 
 function removeTask() {
@@ -23,9 +23,9 @@ function resetTasks() {
   <p>{{ description }}</p>
   <p>Created by: {{ author }}</p>
   <p>You have {{ taskCount }} tasks.</p>
-  <button @click="addTask">Add task</button>
+  <button :disabled="taskcount >= 10" @click="addTask">Add task</button>
   <button :disabled="taskCount === 0" @click="removeTask">Remove task</button>
-  <button @click="resetTasks">Reset tasks</button>
+  <button :disabled="taskCount === 0" @click="resetTasks">Reset tasks</button>
 </template>
 
 <style scoped>
