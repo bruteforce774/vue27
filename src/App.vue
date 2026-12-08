@@ -18,6 +18,10 @@ function removeTask() {
 function resetTasks() {
   taskCount.value = 0
 }
+
+function clearInput() {
+  newTask.value = ''
+}
 </script>
 
 <template>
@@ -25,11 +29,13 @@ function resetTasks() {
   <p>{{ description }}</p>
   <p>Created by: {{ author }}</p>
   <p>You have {{ taskCount }} tasks.</p>
-  <input v-model="newTask" type="text" placeholder="Enter a task name" />
+  <input v-model.trim="newTask" type="text" placeholder="Enter a task name" />
   <p>Current input: {{ newTask }}</p>
+  <p>Character count: {{ newTask.length }}</p>
   <button :disabled="taskcount >= 10" @click="addTask">Add task</button>
   <button :disabled="taskCount === 0" @click="removeTask">Remove task</button>
   <button :disabled="taskCount === 0" @click="resetTasks">Reset tasks</button>
+  <button :disabled="newTask === ''" @click="clearInput">Clear input</button>
 </template>
 
 <style scoped>
