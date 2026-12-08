@@ -1,10 +1,10 @@
 <script setup>
 import { ref } from 'vue'
+
 const appName = 'Task Manager'
 const description = 'Organize your tasks and stay productive.'
 const author = 'Daniel'
 
-const taskCount = ref(5)
 const newTask = ref('')
 
 const tasks = ref([
@@ -20,23 +20,27 @@ const tasks = ref([
   },
 ])
 
+let nextId = 3
+
 function addTask() {
   if (newTask.value === '') return
-  if (taskCount.value >= 10) return
-  taskCount.value++
+  if (tasks.value.length >= 10) return
+
+  tasks.value.push({
+    id: nextId++,
+    title: newTask.value,
+    completed: false,
+  })
+
   newTask.value = ''
 }
 
 function removeTask() {
-  if (taskCount.value > 0) taskCount.value--
+  tasks.value.pop()
 }
 
 function resetTasks() {
-  taskCount.value = 0
-}
-
-function completeFirstTask() {
-  tasks.value[0].completed = true
+  tasks.value = []
 }
 
 function clearInput() {
@@ -48,32 +52,23 @@ function clearInput() {
   <h1>{{ appName }}</h1>
   <p>{{ description }}</p>
   <p>Created by: {{ author }}</p>
-  <p>You have {{ taskCount }} tasks.</p>
+  <p>You have {{ tasks.length }} tasks.</p>
 
   <form @submit.prevent="addTask">
     <input v-model.trim="newTask" type="text" placeholder="Enter a task name" />
-    <button type="submit" :disabled="newTask === '' || taskCount >= 10">Add tasks</button>
+
+    <button type="submit" :disabled="newTask === '' || tasks.length >= 10">Add task</button>
+
     <button type="button" :disabled="newTask === ''" @click="clearInput">Clear input</button>
   </form>
 
   <p>Current input: {{ newTask }}</p>
 
-  <button :disabled="taskCount === 0" @click="removeTask">Remove task</button>
+  <button :disabled="tasks.length === 0" @click="removeTask">Remove task</button>
 
-  <button :disabled="taskCount === 0" @click="resetTasks">Reset tasks</button>
+  <button :disabled="tasks.length === 0" @click="resetTasks">Reset tasks</button>
 
-  <hr />
-
-  <h2>My first task object</h2>
-  <p>ID: {{ tasks[0].id }}</p>
-  <p>Title: {{ tasks[0].title }}</p>
-  <p>Completed: {{ tasks[0].completed }}</p>
-  <button @click="completeFirstTask">Complete first task</button>
-
-  <h2>My second task object</h2>
-  <p>ID: {{ tasks[1].id }}</p>
-  <p>Title: {{ tasks[1].title }}</p>
-  <p>Completed: {{ tasks[1].completed }}</p>
+  <pre>{{ tasks }}</pre>
 </template>
 
 <style scoped>
