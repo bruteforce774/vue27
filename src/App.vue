@@ -8,7 +8,10 @@ const taskCount = ref(5)
 const newTask = ref('')
 
 function addTask() {
-  if (taskCount.value < 10) taskCount.value++
+  if (newTask.value === '') return
+  if (taskCount.value >= 10) return
+  taskCount.value++
+  newTask.value = ''
 }
 
 function removeTask() {
@@ -29,13 +32,18 @@ function clearInput() {
   <p>{{ description }}</p>
   <p>Created by: {{ author }}</p>
   <p>You have {{ taskCount }} tasks.</p>
-  <input v-model.trim="newTask" type="text" placeholder="Enter a task name" />
+
+  <form @submit.prevent="addTask">
+    <input v-model.trim="newTask" type="text" placeholder="Enter a task name" />
+    <button tyoe="submit">Add tasks</button>
+    <button type="button" @click="clearInput">Clear input</button>
+  </form>
+
   <p>Current input: {{ newTask }}</p>
-  <p>Character count: {{ newTask.length }}</p>
-  <button :disabled="taskcount >= 10" @click="addTask">Add task</button>
+
   <button :disabled="taskCount === 0" @click="removeTask">Remove task</button>
-  <button :disabled="taskCount === 0" @click="resetTasks">Reset tasks</button>
-  <button :disabled="newTask === ''" @click="clearInput">Clear input</button>
+
+  <button :disabled="taskCount === 0" @click="removeTask">Reset tasks</button>
 </template>
 
 <style scoped>
