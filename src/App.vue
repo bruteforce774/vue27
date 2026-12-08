@@ -35,15 +35,15 @@ function clearInput() {
 
   <form @submit.prevent="addTask">
     <input v-model.trim="newTask" type="text" placeholder="Enter a task name" />
-    <button tyoe="submit">Add tasks</button>
-    <button type="button" @click="clearInput">Clear input</button>
+    <button type="submit" :disabled="newTask === '' || taskCount >= 10">Add tasks</button>
+    <button type="button" :disabled="newTask === ''" @click="clearInput">Clear input</button>
   </form>
 
   <p>Current input: {{ newTask }}</p>
 
   <button :disabled="taskCount === 0" @click="removeTask">Remove task</button>
 
-  <button :disabled="taskCount === 0" @click="removeTask">Reset tasks</button>
+  <button :disabled="taskCount === 0" @click="resetTasks">Reset tasks</button>
 </template>
 
 <style scoped>
