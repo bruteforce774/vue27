@@ -68,7 +68,13 @@ function clearInput() {
 
   <button :disabled="tasks.length === 0" @click="resetTasks">Reset tasks</button>
 
-  <pre>{{ tasks }}</pre>
+  <h2>My tasks</h2>
+
+  <ul>
+    <li v-for="task in tasks" :key="task.id">
+      {{ task.title }}
+    </li>
+  </ul>
 </template>
 
 <style scoped>
