@@ -70,6 +70,8 @@ function clearInput() {
 
   <h2>My tasks</h2>
 
+  <p v-if="tasks.length === 0">No tasks yet. Add a task to get started!</p>
+
   <ul>
     <li v-for="task in tasks" :key="task.id">
       {{ task.title }}
