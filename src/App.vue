@@ -35,8 +35,8 @@ function addTask() {
   newTask.value = ''
 }
 
-function removeTask() {
-  tasks.value.pop()
+function removeTask(id) {
+  tasks.value = tasks.value.filter((task) => task.id !== id)
 }
 
 function resetTasks() {
@@ -64,8 +64,6 @@ function clearInput() {
 
   <p>Current input: {{ newTask }}</p>
 
-  <button :disabled="tasks.length === 0" @click="removeTask">Remove task</button>
-
   <button :disabled="tasks.length === 0" @click="resetTasks">Reset tasks</button>
 
   <h2>My tasks</h2>
@@ -76,8 +74,11 @@ function clearInput() {
     <li v-for="task in tasks" :key="task.id">
       <label>
         <input type="checkbox" v-model="task.completed" />
-        {{ task.title }}
+        <span :class="{ completed: task.completed }">
+          {{ task.title }}
+        </span>
       </label>
+      <button type="button" @click="removeTask(task.id)">Remove</button>
     </li>
   </ul>
 </template>
@@ -85,5 +86,10 @@ function clearInput() {
 <style scoped>
 h1 {
   color: #42b883;
+}
+
+.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
 }
 </style>
