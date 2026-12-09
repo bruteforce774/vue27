@@ -1,9 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-
-const appName = 'Task Manager'
-const description = 'Organize your tasks and stay productive.'
-const author = 'Daniel'
+import AppHeader from './components/AppHeader.vue'
 
 const newTask = ref('')
 
@@ -49,9 +46,8 @@ function clearInput() {
 </script>
 
 <template>
-  <h1>{{ appName }}</h1>
-  <p>{{ description }}</p>
-  <p>Created by: {{ author }}</p>
+  <AppHeader />
+
   <p>You have {{ tasks.length }} tasks.</p>
 
   <form @submit.prevent="addTask">
@@ -70,24 +66,22 @@ function clearInput() {
 
   <p v-if="tasks.length === 0">No tasks yet. Add a task to get started!</p>
 
-  <ul>
+  <ul v-else>
     <li v-for="task in tasks" :key="task.id">
       <label>
         <input type="checkbox" v-model="task.completed" />
+
         <span :class="{ completed: task.completed }">
           {{ task.title }}
         </span>
       </label>
+
       <button type="button" @click="removeTask(task.id)">Remove</button>
     </li>
   </ul>
 </template>
 
 <style scoped>
-h1 {
-  color: #42b883;
-}
-
 .completed {
   text-decoration: line-through;
   opacity: 0.6;
