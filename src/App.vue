@@ -74,7 +74,10 @@ function clearInput() {
 
   <ul>
     <li v-for="task in tasks" :key="task.id">
-      {{ task.title }}
+      <label>
+        <input type="checkbox" v-model="task.completed" />
+        {{ task.title }}
+      </label>
     </li>
   </ul>
 </template>
