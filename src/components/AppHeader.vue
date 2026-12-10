@@ -1,7 +1,18 @@
 <script setup>
-const appName = 'Task Manager'
-const description = 'Organize your tasks and stay productive.'
-const author = 'Daniel'
+defineProps({
+  appName: {
+    type: String,
+    required: true,
+  },
+  description: {
+    type: String,
+    required: true,
+  },
+  author: {
+    type: String,
+    required: true,
+  },
+})
 </script>
 
 <template>

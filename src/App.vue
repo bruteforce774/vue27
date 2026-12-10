@@ -2,6 +2,10 @@
 import { ref } from 'vue'
 import AppHeader from './components/AppHeader.vue'
 
+const appName = 'Task Manager'
+const description = 'Organize your tasks and stay productive.'
+const author = 'Daniel'
+
 const newTask = ref('')
 
 const tasks = ref([
@@ -46,7 +50,7 @@ function clearInput() {
 </script>
 
 <template>
-  <AppHeader />
+  <AppHeader :app-name="appName" :description="description" :author="author" />
 
   <p>You have {{ tasks.length }} tasks.</p>
 
