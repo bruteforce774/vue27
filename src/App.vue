@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import AppHeader from './components/AppHeader.vue'
+import ResetTasksButton from './components/ResetTasksButton.vue'
 
 const appName = 'Task Manager'
 const description = 'Organize your tasks and stay productive.'
@@ -64,7 +65,7 @@ function clearInput() {
 
   <p>Current input: {{ newTask }}</p>
 
-  <button :disabled="tasks.length === 0" @click="resetTasks">Reset tasks</button>
+  <ResetTasksButton :disabled="tasks.length === 0" @reset="resetTasks" />
 
   <h2>My tasks</h2>
 
