@@ -4,6 +4,7 @@ import AppHeader from './components/AppHeader.vue'
 import ResetTasksButton from './components/ResetTasksButton.vue'
 import TaskList from './components/TaskList.vue'
 import TaskForm from './components/TaskForm.vue'
+import AppPanel from './components/AppPanel.vue'
 
 const appName = 'Task Manager'
 const description = 'Organize your tasks and stay productive.'
@@ -59,11 +60,15 @@ function resetTasks() {
 <template>
   <AppHeader :app-name="appName" :description="description" :author="author" />
 
-  <p>You have {{ tasks.length }} tasks.</p>
+  <AppPanel>
+    <TaskForm v-model="newTask" :limit-reached="tasks.length >= 10" @add="addTask" />
+  </AppPanel>
 
-  <TaskForm v-model="newTask" :limit-reached="tasks.length >= 10" @add="addTask" />
+  <AppPanel>
+    <p>You have {{ tasks.length }} tasks.</p>
 
-  <ResetTasksButton :disabled="tasks.length === 0" @reset="resetTasks" />
+    <ResetTasksButton :disabled="tasks.length === 0" @reset="resetTasks" />
 
-  <TaskList :tasks="tasks" @toggle="toggleTask" @remove="removeTask" />
+    <TaskList :tasks="tasks" @toggle="toggleTask" @remove="removeTask" />
+  </AppPanel>
 </template>
