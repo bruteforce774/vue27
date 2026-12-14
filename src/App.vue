@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import AppHeader from './components/AppHeader.vue'
 import ResetTasksButton from './components/ResetTasksButton.vue'
 import TaskList from './components/TaskList.vue'
+import TaskForm from './components/TaskForm.vue'
 
 const appName = 'Task Manager'
 const description = 'Organize your tasks and stay productive.'
@@ -53,10 +54,6 @@ function removeTask(id) {
 function resetTasks() {
   tasks.value = []
 }
-
-function clearInput() {
-  newTask.value = ''
-}
 </script>
 
 <template>
@@ -64,15 +61,7 @@ function clearInput() {
 
   <p>You have {{ tasks.length }} tasks.</p>
 
-  <form @submit.prevent="addTask">
-    <input v-model.trim="newTask" type="text" placeholder="Enter a task name" />
-
-    <button type="submit" :disabled="newTask === '' || tasks.length >= 10">Add task</button>
-
-    <button type="button" :disabled="newTask === ''" @click="clearInput">Clear input</button>
-  </form>
-
-  <p>Current input: {{ newTask }}</p>
+  <TaskForm v-model="newTask" :limit-reached="tasks.length >= 10" @add="addTask" />
 
   <ResetTasksButton :disabled="tasks.length === 0" @reset="resetTasks" />
 
