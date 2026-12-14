@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import AppHeader from './components/AppHeader.vue'
 import ResetTasksButton from './components/ResetTasksButton.vue'
+import TaskList from './components/TaskList.vue'
 
 const appName = 'Task Manager'
 const description = 'Organize your tasks and stay productive.'
@@ -37,6 +38,14 @@ function addTask() {
   newTask.value = ''
 }
 
+function toggleTask(id) {
+  const task = tasks.value.find((task) => task.id === id)
+
+  if (task) {
+    task.completed = !task.completed
+  }
+}
+
 function removeTask(id) {
   tasks.value = tasks.value.filter((task) => task.id !== id)
 }
@@ -67,28 +76,5 @@ function clearInput() {
 
   <ResetTasksButton :disabled="tasks.length === 0" @reset="resetTasks" />
 
-  <h2>My tasks</h2>
-
-  <p v-if="tasks.length === 0">No tasks yet. Add a task to get started!</p>
-
-  <ul v-else>
-    <li v-for="task in tasks" :key="task.id">
-      <label>
-        <input type="checkbox" v-model="task.completed" />
-
-        <span :class="{ completed: task.completed }">
-          {{ task.title }}
-        </span>
-      </label>
-
-      <button type="button" @click="removeTask(task.id)">Remove</button>
-    </li>
-  </ul>
+  <TaskList :tasks="tasks" @toggle="toggleTask" @remove="removeTask" />
 </template>
-
-<style scoped>
-.completed {
-  text-decoration: line-through;
-  opacity: 0.6;
-}
-</style>
