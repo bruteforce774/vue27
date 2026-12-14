@@ -1,10 +1,10 @@
 <script setup>
 import { ref } from 'vue'
 import AppHeader from './components/AppHeader.vue'
-import ResetTasksButton from './components/ResetTasksButton.vue'
-import TaskList from './components/TaskList.vue'
-import TaskForm from './components/TaskForm.vue'
 import AppPanel from './components/AppPanel.vue'
+import ResetTasksButton from './components/ResetTasksButton.vue'
+import TaskForm from './components/TaskForm.vue'
+import TaskList from './components/TaskList.vue'
 
 const appName = 'Task Manager'
 const description = 'Organize your tasks and stay productive.'
@@ -61,14 +61,26 @@ function resetTasks() {
   <AppHeader :app-name="appName" :description="description" :author="author" />
 
   <AppPanel>
+    <template #header>
+      <h2>Add a task</h2>
+    </template>
+
     <TaskForm v-model="newTask" :limit-reached="tasks.length >= 10" @add="addTask" />
+
+    <template #footer>
+      <small>You can have a maximum of 10 tasks.</small>
+    </template>
   </AppPanel>
 
   <AppPanel>
-    <p>You have {{ tasks.length }} tasks.</p>
-
-    <ResetTasksButton :disabled="tasks.length === 0" @reset="resetTasks" />
+    <template #header>
+      <p>You have {{ tasks.length }} tasks.</p>
+    </template>
 
     <TaskList :tasks="tasks" @toggle="toggleTask" @remove="removeTask" />
+
+    <template #footer>
+      <ResetTasksButton :disabled="tasks.length === 0" @reset="resetTasks" />
+    </template>
   </AppPanel>
 </template>
